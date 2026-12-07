@@ -72,6 +72,8 @@ requires = ["uv_build>=0.11.18,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.black]
+# Never format type stubs, including when passed explicitly by editors or hooks.
+force-exclude = '\.pyi$'
 # Pin the target Python versions so formatting is deterministic across Black
 # releases and does not depend on per-file auto-detection (which can drift, e.g.
 # detecting py315 features, and emit a safety-check warning). Black's safety
