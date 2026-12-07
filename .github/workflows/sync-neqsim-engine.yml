@@ -77,22 +77,25 @@ jobs:
           mv "${RUNNER_TEMP}/${jar_name}" "src/neqsim/lib/${jar_name}"
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
 
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
+          problem-matcher: true
 
       - name: Regenerate Java API metadata
         run: |
-          uv sync --group dev
+          uv sync --locked --group dev
           uv run python scripts/generate_stubs.py
           # Discovery prefers the packaged manifest. Remove the previous release's
           # snapshot so generation scans the newly downloaded JAR instead.

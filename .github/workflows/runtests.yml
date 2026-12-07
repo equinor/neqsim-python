@@ -14,16 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install uv
-        run: pipx install uv
-
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Check formatting with black
         run: uv run black --check --include '\.py$' src/neqsim tests
@@ -38,21 +40,100 @@ jobs:
       matrix:
         version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
     runs-on: ubuntu-latest
-    # 3.14 is very new; don't fail the whole matrix while the ecosystem catches up.
-    continue-on-error: ${{ matrix.version == '3.14' }}
     steps:
       - uses: actions/checkout@v7
 
-      - name: Install uv
-        run: pipx install uv
-
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.version }}
 
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          problem-matcher: true
+
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked
 
       - name: Run tests with pytest
         run: uv run pytest -p no:faulthandler
+
+  windows-wheel:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          problem-matcher: true
+
+      - name: Build distributions
+        run: uv build
+
+      - name: Create isolated wheel environment
+        run: |
+          # A long prefix exposes regressions in the installed stub paths.
+          $venv = Join-Path $env:RUNNER_TEMP ("neqsim-wheel-install-" + ('x' * 60))
+          "WHEEL_TEST_ENV=$venv" >> $env:GITHUB_ENV
+          uv venv --python 3.13 $venv
+
+      - name: Install built wheel
+        run: uv pip install --python "$env:WHEEL_TEST_ENV/Scripts/python.exe" (Get-ChildItem dist/*.whl).FullName
+
+      - name: Check installed dependencies
+        run: uv pip check --python "$env:WHEEL_TEST_ENV/Scripts/python.exe"
+
+      - name: Verify Windows paths and installed Java API
+        run: |
+          $code = @'
+          import sys
+          import tomllib
+          import zipfile
+          from importlib.metadata import version
+          from pathlib import Path
+
+          import neqsim
+          from neqsim.thermo import TPflash, fluid
+
+          site = Path(sys.prefix) / "Lib" / "site-packages"
+          with zipfile.ZipFile(next(Path("dist").glob("*.whl"))) as wheel:
+              longest = max(
+                  (site / name for name in wheel.namelist() if not name.endswith("/")),
+                  key=lambda path: len(str(path)),
+              )
+          assert len(str(longest)) < 260, str(longest)
+          assert Path(neqsim.__file__).resolve().is_relative_to(site.resolve())
+          expected = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          assert version("neqsim") == expected["project"]["version"]
+
+          gas = fluid("srk")
+          gas.addComponent("methane", 1.0)
+          gas.setTemperature(298.15)
+          gas.setPressure(10.0)
+          TPflash(gas)
+          assert 0.9 < gas.getZ() < 1.1
+          print(f"Installed neqsim {version('neqsim')}: Z={gas.getZ()}")
+          print(f"Longest installed wheel path: {len(str(longest))} characters")
+          '@
+          & "$env:WHEEL_TEST_ENV/Scripts/python.exe" -I -c $code

@@ -18,11 +18,18 @@ Please note we have a code of conduct, please follow it in all your interactions
 Before opening a PR, run the same checks CI runs:
 
 ```bash
-uv sync
+uv sync --locked
 uv run black --check --include '\.py$' src/neqsim tests   # required — CI fails on violations
 uv run mypy src/neqsim                                     # advisory — CI reports but does not block
 uv run pytest -p no:faulthandler                            # full test suite
 ```
+
+CI requires the Python 3.10-3.14 test matrix to pass; only the mypy check remains
+advisory. Workflows use setup-uv's default uv version and install development
+dependencies from `uv.lock`.
+The Windows wheel job builds and installs the distribution into a separate
+environment, checks installed paths against the legacy 260-character limit,
+checks dependency consistency, and runs a Java-backed TP flash with Temurin 21.
 
 ## Release Process
 
