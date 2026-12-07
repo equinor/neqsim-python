@@ -6,10 +6,14 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.physicalproperties.methods
-import jneqsim.physicalproperties.methods.solidphysicalproperties.conductivity
-import jneqsim.physicalproperties.methods.solidphysicalproperties.density
-import jneqsim.physicalproperties.methods.solidphysicalproperties.diffusivity
-import jneqsim.physicalproperties.methods.solidphysicalproperties.viscosity
+from jneqsim import _p_992b91938251 as conductivity
+import jneqsim._p_992b91938251
+from jneqsim import _p_a36b8fa4f67b as density
+import jneqsim._p_a36b8fa4f67b
+from jneqsim import _p_59f68fe5e492 as diffusivity
+import jneqsim._p_59f68fe5e492
+from jneqsim import _p_cf1041597afc as viscosity
+import jneqsim._p_cf1041597afc
 import jneqsim.physicalproperties.system
 import typing
 
@@ -24,7 +28,9 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.physicalproperties.methods.solidphysicalproperties")``.
 
     SolidPhysicalPropertyMethod: typing.Type[SolidPhysicalPropertyMethod]
-    conductivity: jneqsim.physicalproperties.methods.solidphysicalproperties.conductivity.__module_protocol__
-    density: jneqsim.physicalproperties.methods.solidphysicalproperties.density.__module_protocol__
-    diffusivity: jneqsim.physicalproperties.methods.solidphysicalproperties.diffusivity.__module_protocol__
-    viscosity: jneqsim.physicalproperties.methods.solidphysicalproperties.viscosity.__module_protocol__
+    conductivity: jneqsim._p_992b91938251.__module_protocol__
+    density: jneqsim._p_a36b8fa4f67b.__module_protocol__
+    diffusivity: jneqsim._p_59f68fe5e492.__module_protocol__
+    viscosity: jneqsim._p_cf1041597afc.__module_protocol__
+
+__all__ = ['SolidPhysicalPropertyMethod', '__module_protocol__', 'conductivity', 'density', 'diffusivity', 'viscosity']

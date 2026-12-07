@@ -6,10 +6,14 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.fluidmechanics.flowsystem
-import jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.shipsystem
-import jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.stirredcellsystem
-import jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.twophasepipeflowsystem
-import jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.twophasereactorflowsystem
+from jneqsim import _p_d1b57bf05da3 as shipsystem
+import jneqsim._p_d1b57bf05da3
+from jneqsim import _p_89447e8966c1 as stirredcellsystem
+import jneqsim._p_89447e8966c1
+from jneqsim import _p_2eeb49e4baea as twophasepipeflowsystem
+import jneqsim._p_2eeb49e4baea
+from jneqsim import _p_89025cbb9709 as twophasereactorflowsystem
+import jneqsim._p_89025cbb9709
 import jneqsim.fluidmechanics.geometrydefinitions.pipe
 import jneqsim.thermo.system
 import typing
@@ -28,7 +32,9 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.fluidmechanics.flowsystem.twophaseflowsystem")``.
 
     TwoPhaseFlowSystem: typing.Type[TwoPhaseFlowSystem]
-    shipsystem: jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.shipsystem.__module_protocol__
-    stirredcellsystem: jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.stirredcellsystem.__module_protocol__
-    twophasepipeflowsystem: jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.twophasepipeflowsystem.__module_protocol__
-    twophasereactorflowsystem: jneqsim.fluidmechanics.flowsystem.twophaseflowsystem.twophasereactorflowsystem.__module_protocol__
+    shipsystem: jneqsim._p_d1b57bf05da3.__module_protocol__
+    stirredcellsystem: jneqsim._p_89447e8966c1.__module_protocol__
+    twophasepipeflowsystem: jneqsim._p_2eeb49e4baea.__module_protocol__
+    twophasereactorflowsystem: jneqsim._p_89025cbb9709.__module_protocol__
+
+__all__ = ['TwoPhaseFlowSystem', '__module_protocol__', 'shipsystem', 'stirredcellsystem', 'twophasepipeflowsystem', 'twophasereactorflowsystem']

@@ -9,16 +9,20 @@ import jneqsim.api
 import jneqsim.blackoil
 import jneqsim.chemicalreactions
 import jneqsim.datapresentation
+from jneqsim import fluidmechanics as fluidmechanics
 import jneqsim.fluidmechanics
 import jneqsim.integration
 import jneqsim.mathlib
 import jneqsim.mcp
+from jneqsim import physicalproperties as physicalproperties
 import jneqsim.physicalproperties
 import jneqsim.process
 import jneqsim.pvtsimulation
 import jneqsim.standards
+from jneqsim import statistics as statistics
 import jneqsim.statistics
 import jneqsim.thermo
+from jneqsim import thermodynamicoperations as thermodynamicoperations
 import jneqsim.thermodynamicoperations
 import jneqsim.util
 import typing

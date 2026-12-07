@@ -6,6 +6,7 @@ else:
     from typing_extensions import Protocol
 
 import java.lang
+from jneqsim.fluidmechanics.util import fluidmechanicsvisualization as fluidmechanicsvisualization
 import jneqsim.fluidmechanics.util.fluidmechanicsvisualization
 import jneqsim.fluidmechanics.util.timeseries
 import jneqsim.thermo.system

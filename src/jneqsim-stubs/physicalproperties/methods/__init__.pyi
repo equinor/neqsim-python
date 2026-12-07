@@ -7,10 +7,14 @@ else:
 
 import java.io
 import java.lang
-import jneqsim.physicalproperties.methods.commonphasephysicalproperties
+from jneqsim import _p_e3bbd55de476 as commonphasephysicalproperties
+import jneqsim._p_e3bbd55de476
+from jneqsim.physicalproperties.methods import gasphysicalproperties as gasphysicalproperties
 import jneqsim.physicalproperties.methods.gasphysicalproperties
+from jneqsim.physicalproperties.methods import liquidphysicalproperties as liquidphysicalproperties
 import jneqsim.physicalproperties.methods.liquidphysicalproperties
 import jneqsim.physicalproperties.methods.methodinterface
+from jneqsim.physicalproperties.methods import solidphysicalproperties as solidphysicalproperties
 import jneqsim.physicalproperties.methods.solidphysicalproperties
 import jneqsim.physicalproperties.system
 import typing
@@ -33,8 +37,10 @@ class __module_protocol__(Protocol):
 
     PhysicalPropertyMethod: typing.Type[PhysicalPropertyMethod]
     PhysicalPropertyMethodInterface: typing.Type[PhysicalPropertyMethodInterface]
-    commonphasephysicalproperties: jneqsim.physicalproperties.methods.commonphasephysicalproperties.__module_protocol__
+    commonphasephysicalproperties: jneqsim._p_e3bbd55de476.__module_protocol__
     gasphysicalproperties: jneqsim.physicalproperties.methods.gasphysicalproperties.__module_protocol__
     liquidphysicalproperties: jneqsim.physicalproperties.methods.liquidphysicalproperties.__module_protocol__
     methodinterface: jneqsim.physicalproperties.methods.methodinterface.__module_protocol__
     solidphysicalproperties: jneqsim.physicalproperties.methods.solidphysicalproperties.__module_protocol__
+
+__all__ = ['PhysicalPropertyMethod', 'PhysicalPropertyMethodInterface', '__module_protocol__', 'commonphasephysicalproperties', 'gasphysicalproperties', 'liquidphysicalproperties', 'methodinterface', 'solidphysicalproperties']

@@ -1,0 +1,59 @@
+
+import sys
+if sys.version_info >= (3, 8):
+    from typing import Protocol
+else:
+    from typing_extensions import Protocol
+
+import java.io
+import jneqsim.fluidmechanics.flownode
+from jneqsim import _p_93c1ef02235d as interphaseonephase
+import jneqsim._p_93c1ef02235d
+from jneqsim import _p_15c49b0d3adb as interphasetwophase
+import jneqsim._p_15c49b0d3adb
+import typing
+
+
+
+class InterphaseTransportCoefficientInterface:
+    def calcInterPhaseFrictionFactor(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcInterphaseHeatTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcInterphaseMassTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallFrictionFactor(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallFrictionFactor(self, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallHeatTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallHeatTransferCoefficient(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcWallMassTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+
+class InterphaseTransportCoefficientBaseClass(InterphaseTransportCoefficientInterface, java.io.Serializable):
+    @typing.overload
+    def __init__(self): ...
+    @typing.overload
+    def __init__(self, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface): ...
+    def calcInterPhaseFrictionFactor(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcInterphaseHeatTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcInterphaseMassTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallFrictionFactor(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallFrictionFactor(self, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallHeatTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    @typing.overload
+    def calcWallHeatTransferCoefficient(self, int: int, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+    def calcWallMassTransferCoefficient(self, int: int, double: float, flowNodeInterface: jneqsim.fluidmechanics.flownode.FlowNodeInterface) -> float: ...
+
+
+class __module_protocol__(Protocol):
+    # A module protocol which reflects the result of ``jp.JPackage("jneqsim.fluidmechanics.flownode.fluidboundary.interphasetransportcoefficient")``.
+
+    InterphaseTransportCoefficientBaseClass: typing.Type[InterphaseTransportCoefficientBaseClass]
+    InterphaseTransportCoefficientInterface: typing.Type[InterphaseTransportCoefficientInterface]
+    interphaseonephase: jneqsim._p_93c1ef02235d.__module_protocol__
+    interphasetwophase: jneqsim._p_15c49b0d3adb.__module_protocol__
+
+__all__ = ['InterphaseTransportCoefficientBaseClass', 'InterphaseTransportCoefficientInterface', '__module_protocol__', 'interphaseonephase', 'interphasetwophase']

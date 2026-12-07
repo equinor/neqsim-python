@@ -62,6 +62,7 @@ printFrame(natural_gas)
 ## Maintainer Checklist
 
 - Confirm `pyproject.toml` and `conda/meta.yaml` use this version.
-- Confirm the bundled JAR at `src/neqsim/lib/neqsim-<version>.jar` matches this version.
+- Confirm the bundled JAR at `src/neqsim/lib/neqsim-<engine-version>.jar` matches the intended engine version and checksum. Python-only patches may retain an earlier engine; document that explicitly.
+- Confirm the source archive SHA-256 in `conda/meta.yaml` matches the final PyPI source archive before submitting the conda recipe.
 - Run the relevant tests or packaging checks before publishing.
 - Publish the GitHub release only when ready to trigger the PyPI release workflow.

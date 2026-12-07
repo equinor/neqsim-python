@@ -5,11 +5,14 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
-import jneqsim.physicalproperties.util.parameterfitting.purecomponentparameterfitting
+from jneqsim import _p_e54b421e3a0f as purecomponentparameterfitting
+import jneqsim._p_e54b421e3a0f
 import typing
 
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.physicalproperties.util.parameterfitting")``.
 
-    purecomponentparameterfitting: jneqsim.physicalproperties.util.parameterfitting.purecomponentparameterfitting.__module_protocol__
+    purecomponentparameterfitting: jneqsim._p_e54b421e3a0f.__module_protocol__
+
+__all__ = ['__module_protocol__', 'purecomponentparameterfitting']

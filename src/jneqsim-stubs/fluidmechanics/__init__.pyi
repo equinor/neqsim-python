@@ -6,10 +6,15 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.fluidmechanics.flowleg
+from jneqsim.fluidmechanics import flownode as flownode
 import jneqsim.fluidmechanics.flownode
+from jneqsim.fluidmechanics import flowsolver as flowsolver
 import jneqsim.fluidmechanics.flowsolver
+from jneqsim.fluidmechanics import flowsystem as flowsystem
 import jneqsim.fluidmechanics.flowsystem
+from jneqsim.fluidmechanics import geometrydefinitions as geometrydefinitions
 import jneqsim.fluidmechanics.geometrydefinitions
+from jneqsim.fluidmechanics import util as util
 import jneqsim.fluidmechanics.util
 import typing
 

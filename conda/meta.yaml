@@ -1,5 +1,5 @@
 {% set name = "neqsim" %}
-{% set version = "3.30.0" %}
+{% set version = "3.30.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 4d4288781a2cd3d272ff204a6cdf013ae8d5dee4eba4b67f020850e63053d2c6
+  sha256: 8eb2b7618a1a6893ca4fdb8b5de398fc1371ba69fe4ae9d48c09f5170e203484
 
 build:
   number: 0
@@ -18,12 +18,12 @@ requirements:
   host:
     - python >=3.10
     - pip
-    - uv-build >=0.11.18,<0.12.0
+    - uv-build >=0.11.18,<0.14.0
   run:
     - python >=3.10
-    - jpype1 >=1.7.0,<2.0.0
+    - jpype1 >=1.8.1,<2.0.0
     - numpy >1.25.2
-    - pandas >=2.0.3,<3.0.0
+    - pandas >=2.3.3,<3.0.0
     - openjdk >=17
 
 test:

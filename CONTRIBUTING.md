@@ -27,7 +27,8 @@ uv run pytest -p no:faulthandler                            # full test suite
 ## Release Process
 
 1. Update the release version in `pyproject.toml` and `conda/meta.yaml`.
-2. Update the bundled NeqSim JAR file at `src/neqsim/lib/neqsim-<version>.jar` (Java 17+ only).
+2. For an engine upgrade, update the bundled NeqSim JAR file at `src/neqsim/lib/neqsim-<engine-version>.jar` (Java 17+ only). For a Python-only patch, retain the existing JAR and engine checksum and explicitly document the engine version in the release notes. Use a non-`release/**` branch for Python-only patches: pushes to `release/**` automatically download an engine matching the Python package version.
 3. Draft the GitHub release body from `.github/RELEASE_TEMPLATE.md`, keeping the installation and quick-start sections in the release notes.
 4. Use GitHub's generated release notes to include categorized pull requests. The categories are configured in `.github/release.yml`.
 5. Publish the GitHub release only when ready. A published release triggers the PyPI publishing workflow and the Java stub generation workflow.
+6. Confirm the published PyPI source archive SHA-256 matches `conda/meta.yaml` before submitting the conda recipe.
