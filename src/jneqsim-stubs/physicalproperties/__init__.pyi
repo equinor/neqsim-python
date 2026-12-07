@@ -7,10 +7,14 @@ else:
 
 import java.io
 import java.lang
+from jneqsim.physicalproperties import interfaceproperties as interfaceproperties
 import jneqsim.physicalproperties.interfaceproperties
+from jneqsim.physicalproperties import methods as methods
 import jneqsim.physicalproperties.methods
 import jneqsim.physicalproperties.mixingrule
+from jneqsim.physicalproperties import system as system
 import jneqsim.physicalproperties.system
+from jneqsim.physicalproperties import util as util
 import jneqsim.physicalproperties.util
 import jneqsim.thermo.phase
 import typing

@@ -67,6 +67,22 @@ conda install -c conda-forge neqsim
 
 > **Prerequisites:** Python 3.10+ and Java 17+ (NeqSim 3.15+ requires Java 17 or higher; earlier NeqSim releases required Java 11+). The conda package automatically installs OpenJDK — no separate Java setup needed. For pip, install Java from [Adoptium](https://adoptium.net/).
 
+#### Windows paths and Java type stubs
+
+Bundled Java stub paths are limited to 80 characters relative to `site-packages`
+to leave room for Windows installation directories under the legacy 260-character
+path limit. Exceptionally long installation prefixes can still exceed that limit;
+use a shorter virtual-environment path in that case.
+
+The longest Java package paths are stored in short internal stub modules and
+reexported under their original names. IDE completion and typing for chained
+access such as `jneqsim.fluidmechanics.flownode.fluidboundary` are preserved.
+Common direct typing imports such as `from jneqsim.thermo.system import SystemInterface`
+also retain their normal paths. Direct typing imports from relocated deep packages
+are not supported; use chained access from `from neqsim import jneqsim` instead.
+Runtime Java names and JPype access are unchanged. Regenerating stubs with
+`uv run python scripts/generate_stubs.py` applies the same compaction automatically.
+
 ### Try it now
 
 ```python

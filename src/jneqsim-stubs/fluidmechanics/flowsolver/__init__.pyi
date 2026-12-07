@@ -7,7 +7,9 @@ else:
 
 import java.io
 import java.lang
+from jneqsim.fluidmechanics.flowsolver import onephaseflowsolver as onephaseflowsolver
 import jneqsim.fluidmechanics.flowsolver.onephaseflowsolver
+from jneqsim.fluidmechanics.flowsolver import twophaseflowsolver as twophaseflowsolver
 import jneqsim.fluidmechanics.flowsolver.twophaseflowsolver
 import typing
 

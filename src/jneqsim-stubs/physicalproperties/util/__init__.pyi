@@ -5,6 +5,7 @@ if sys.version_info >= (3, 8):
 else:
     from typing_extensions import Protocol
 
+from jneqsim.physicalproperties.util import parameterfitting as parameterfitting
 import jneqsim.physicalproperties.util.parameterfitting
 import typing
 

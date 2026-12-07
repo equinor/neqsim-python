@@ -6,10 +6,14 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.physicalproperties.methods
-import jneqsim.physicalproperties.methods.gasphysicalproperties.conductivity
-import jneqsim.physicalproperties.methods.gasphysicalproperties.density
-import jneqsim.physicalproperties.methods.gasphysicalproperties.diffusivity
-import jneqsim.physicalproperties.methods.gasphysicalproperties.viscosity
+from jneqsim import _p_74bfeed76c3c as conductivity
+import jneqsim._p_74bfeed76c3c
+from jneqsim import _p_0cdebab0bf74 as density
+import jneqsim._p_0cdebab0bf74
+from jneqsim import _p_51b00d7d8a4f as diffusivity
+import jneqsim._p_51b00d7d8a4f
+from jneqsim import _p_1c9582d8066f as viscosity
+import jneqsim._p_1c9582d8066f
 import jneqsim.physicalproperties.system
 import typing
 
@@ -27,7 +31,9 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.physicalproperties.methods.gasphysicalproperties")``.
 
     GasPhysicalPropertyMethod: typing.Type[GasPhysicalPropertyMethod]
-    conductivity: jneqsim.physicalproperties.methods.gasphysicalproperties.conductivity.__module_protocol__
-    density: jneqsim.physicalproperties.methods.gasphysicalproperties.density.__module_protocol__
-    diffusivity: jneqsim.physicalproperties.methods.gasphysicalproperties.diffusivity.__module_protocol__
-    viscosity: jneqsim.physicalproperties.methods.gasphysicalproperties.viscosity.__module_protocol__
+    conductivity: jneqsim._p_74bfeed76c3c.__module_protocol__
+    density: jneqsim._p_0cdebab0bf74.__module_protocol__
+    diffusivity: jneqsim._p_51b00d7d8a4f.__module_protocol__
+    viscosity: jneqsim._p_1c9582d8066f.__module_protocol__
+
+__all__ = ['GasPhysicalPropertyMethod', '__module_protocol__', 'conductivity', 'density', 'diffusivity', 'viscosity']

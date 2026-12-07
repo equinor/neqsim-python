@@ -6,7 +6,9 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.statistics.dataanalysis
+from jneqsim.statistics import experimentalequipmentdata as experimentalequipmentdata
 import jneqsim.statistics.experimentalequipmentdata
+from jneqsim.statistics import experimentalsamplecreation as experimentalsamplecreation
 import jneqsim.statistics.experimentalsamplecreation
 import jneqsim.statistics.montecarlosimulation
 import jneqsim.statistics.parameterfitting

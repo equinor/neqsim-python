@@ -6,10 +6,14 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.physicalproperties.methods
-import jneqsim.physicalproperties.methods.liquidphysicalproperties.conductivity
-import jneqsim.physicalproperties.methods.liquidphysicalproperties.density
-import jneqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity
-import jneqsim.physicalproperties.methods.liquidphysicalproperties.viscosity
+from jneqsim import _p_f26fe6c97ebd as conductivity
+import jneqsim._p_f26fe6c97ebd
+from jneqsim import _p_eb876a633514 as density
+import jneqsim._p_eb876a633514
+from jneqsim import _p_b2e8f678f47d as diffusivity
+import jneqsim._p_b2e8f678f47d
+from jneqsim import _p_fc31f12fc0a1 as viscosity
+import jneqsim._p_fc31f12fc0a1
 import jneqsim.physicalproperties.methods.methodinterface
 import jneqsim.physicalproperties.system
 import typing
@@ -34,7 +38,9 @@ class __module_protocol__(Protocol):
 
     LiquidPhysicalPropertyMethod: typing.Type[LiquidPhysicalPropertyMethod]
     ReferenceWaterTransportProperties: typing.Type[ReferenceWaterTransportProperties]
-    conductivity: jneqsim.physicalproperties.methods.liquidphysicalproperties.conductivity.__module_protocol__
-    density: jneqsim.physicalproperties.methods.liquidphysicalproperties.density.__module_protocol__
-    diffusivity: jneqsim.physicalproperties.methods.liquidphysicalproperties.diffusivity.__module_protocol__
-    viscosity: jneqsim.physicalproperties.methods.liquidphysicalproperties.viscosity.__module_protocol__
+    conductivity: jneqsim._p_f26fe6c97ebd.__module_protocol__
+    density: jneqsim._p_eb876a633514.__module_protocol__
+    diffusivity: jneqsim._p_b2e8f678f47d.__module_protocol__
+    viscosity: jneqsim._p_fc31f12fc0a1.__module_protocol__
+
+__all__ = ['LiquidPhysicalPropertyMethod', 'ReferenceWaterTransportProperties', '__module_protocol__', 'conductivity', 'density', 'diffusivity', 'viscosity']

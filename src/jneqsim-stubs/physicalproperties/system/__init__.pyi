@@ -10,7 +10,8 @@ import jpype
 import jneqsim.physicalproperties
 import jneqsim.physicalproperties.methods.methodinterface
 import jneqsim.physicalproperties.mixingrule
-import jneqsim.physicalproperties.system.commonphasephysicalproperties
+from jneqsim import _p_4e7025b490c5 as commonphasephysicalproperties
+import jneqsim._p_4e7025b490c5
 import jneqsim.physicalproperties.system.gasphysicalproperties
 import jneqsim.physicalproperties.system.liquidphysicalproperties
 import jneqsim.physicalproperties.system.solidphysicalproperties
@@ -119,7 +120,9 @@ class __module_protocol__(Protocol):
 
     PhysicalProperties: typing.Type[PhysicalProperties]
     PhysicalPropertyModel: typing.Type[PhysicalPropertyModel]
-    commonphasephysicalproperties: jneqsim.physicalproperties.system.commonphasephysicalproperties.__module_protocol__
+    commonphasephysicalproperties: jneqsim._p_4e7025b490c5.__module_protocol__
     gasphysicalproperties: jneqsim.physicalproperties.system.gasphysicalproperties.__module_protocol__
     liquidphysicalproperties: jneqsim.physicalproperties.system.liquidphysicalproperties.__module_protocol__
     solidphysicalproperties: jneqsim.physicalproperties.system.solidphysicalproperties.__module_protocol__
+
+__all__ = ['PhysicalProperties', 'PhysicalPropertyModel', '__module_protocol__', 'commonphasephysicalproperties', 'gasphysicalproperties', 'liquidphysicalproperties', 'solidphysicalproperties']

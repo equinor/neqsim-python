@@ -6,7 +6,8 @@ else:
     from typing_extensions import Protocol
 
 import jneqsim.fluidmechanics.flownode
-import jneqsim.fluidmechanics.flownode.onephasenode.onephasepipeflownode
+from jneqsim import _p_1621bd65b357 as onephasepipeflownode
+import jneqsim._p_1621bd65b357
 import jneqsim.fluidmechanics.geometrydefinitions
 import jneqsim.thermo.system
 import typing
@@ -32,4 +33,6 @@ class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.fluidmechanics.flownode.onephasenode")``.
 
     onePhaseFlowNode: typing.Type[onePhaseFlowNode]
-    onephasepipeflownode: jneqsim.fluidmechanics.flownode.onephasenode.onephasepipeflownode.__module_protocol__
+    onephasepipeflownode: jneqsim._p_1621bd65b357.__module_protocol__
+
+__all__ = ['__module_protocol__', 'onePhaseFlowNode', 'onephasepipeflownode']
