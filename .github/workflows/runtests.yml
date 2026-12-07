@@ -140,3 +140,36 @@ jobs:
           print(f"Longest installed wheel path: {len(str(longest))} characters")
           '@
           & "$env:WHEEL_TEST_ENV/Scripts/python.exe" -I -c $code
+
+  windows-user-site:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: equinor/neqsim
+          path: core
+          sparse-checkout: devtools
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build wheel
+        run: uv build --wheel --out-dir dist
+
+      - name: Install wheel and toolkit into a long user-site path
+        shell: pwsh
+        run: |
+          $wheel = Get-ChildItem dist/*.whl
+          if (@($wheel).Count -ne 1) { throw "Expected exactly one wheel" }
+          python scripts/check_user_site_install.py $wheel.FullName core/devtools
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

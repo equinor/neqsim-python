@@ -31,6 +31,14 @@ The Windows wheel job builds and installs the distribution into a separate
 environment, checks installed paths against the legacy 260-character limit,
 checks dependency consistency, and runs a Java-backed TP flash with Temurin 21.
 
+The Windows CI job also installs the built wheel and NeqSim toolkit into a
+145-character user-site path, checks the installed stubs against the wheel, and
+smoke-tests the API and CLI. It checks the legacy path budget even when Windows
+long-path support is enabled. This installation integration test downloads
+dependencies but needs no credentials. To reproduce it, build a wheel and run
+`python scripts/check_user_site_install.py <wheel> <neqsim-checkout>/devtools`
+with Python 3.13 and Java available.
+
 ## Release Process
 
 1. Update the release version in `pyproject.toml` and `conda/meta.yaml`.
