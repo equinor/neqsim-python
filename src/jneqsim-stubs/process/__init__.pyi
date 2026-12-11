@@ -43,6 +43,7 @@ import jneqsim.process.optimization
 import jneqsim.process.processmodel
 import jneqsim.process.research
 import jneqsim.process.safety
+import jneqsim.process.sandmanagement
 import jneqsim.process.streaming
 import jneqsim.process.sustainability
 import jneqsim.process.synthesis
@@ -178,6 +179,7 @@ class __module_protocol__(Protocol):
     processmodel: jneqsim.process.processmodel.__module_protocol__
     research: jneqsim.process.research.__module_protocol__
     safety: jneqsim.process.safety.__module_protocol__
+    sandmanagement: jneqsim.process.sandmanagement.__module_protocol__
     streaming: jneqsim.process.streaming.__module_protocol__
     sustainability: jneqsim.process.sustainability.__module_protocol__
     synthesis: jneqsim.process.synthesis.__module_protocol__

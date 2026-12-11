@@ -13,6 +13,7 @@ import jneqsim.process.chemistry.asphaltene
 import jneqsim.process.chemistry.corrosion
 import jneqsim.process.chemistry.electrochlorination
 import jneqsim.process.chemistry.equipment
+import jneqsim.process.chemistry.flocculation
 import jneqsim.process.chemistry.hydrate
 import jneqsim.process.chemistry.injection
 import jneqsim.process.chemistry.rca
@@ -302,6 +303,7 @@ class __module_protocol__(Protocol):
     corrosion: jneqsim.process.chemistry.corrosion.__module_protocol__
     electrochlorination: jneqsim.process.chemistry.electrochlorination.__module_protocol__
     equipment: jneqsim.process.chemistry.equipment.__module_protocol__
+    flocculation: jneqsim.process.chemistry.flocculation.__module_protocol__
     hydrate: jneqsim.process.chemistry.hydrate.__module_protocol__
     injection: jneqsim.process.chemistry.injection.__module_protocol__
     rca: jneqsim.process.chemistry.rca.__module_protocol__
