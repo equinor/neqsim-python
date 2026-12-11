@@ -68,7 +68,9 @@ def sanitize_python_local_references(stubs_dir: Path):
         new_content = re.sub(rf"{local_type},\s*", "", new_content)
         new_content = re.sub(local_type, "typing.Protocol", new_content)
         # Fix stubgenj string-subscript forward references like 'Class'[T] -> 'Class[T]'
-        new_content = re.sub(r"'([A-Za-z0-9_.]+)'\[([^\]]+)\]", r"'\1[\2]'", new_content)
+        new_content = re.sub(
+            r"'([A-Za-z0-9_.]+)'\[([^\]]+)\]", r"'\1[\2]'", new_content
+        )
         new_content = (
             "\n".join(line.rstrip() for line in new_content.splitlines()).rstrip()
             + "\n"
