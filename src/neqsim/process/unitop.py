@@ -1,5 +1,5 @@
 from neqsim import jneqsim
-from jpype import JImplements, JOverride
+from jpype import JClass, JImplements, JOverride
 
 # Ensure the JVM is started and neqsim is attached
 # Assuming you have already started the JVM with neqsim on the classpath
@@ -12,6 +12,25 @@ from jpype import JImplements, JOverride
 class unitop:
     def __init__(self):
         self.name = ""
+
+    def _stream_list(self, primary, alternate):
+        """Resolve the current port without copying the stream or caching its binding."""
+        collections = JClass("java.util.Collections")
+        for name in (primary, alternate):
+            stream = getattr(self, name, None)
+            if isinstance(stream, jneqsim.process.equipment.stream.StreamInterface):
+                return collections.singletonList(stream)
+        return collections.emptyList()
+
+    @JOverride
+    def getInletStreams(self):
+        """Expose a single inlet to the process graph. Override for multiple feeds."""
+        return self._stream_list("inlet", "inputstream")
+
+    @JOverride
+    def getOutletStreams(self):
+        """Expose a single outlet to the process graph. Override for multiple products."""
+        return self._stream_list("outlet", "outputstream")
 
     @JOverride
     def getName(self):
