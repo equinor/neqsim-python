@@ -136,3 +136,17 @@ def test_explicit_connections_take_precedence():
     stage = MultipleFeeds(_feed())
     stage.second = stage.inlet.clone("Second feed")
     assert list(stage.getInletStreams()) == [stage.inlet, stage.second]
+
+
+def test_recompression_reactor_stream_ports():
+    """Expose the inletstream and outletstream ports used by the CO2 train."""
+    reactor = unitop()
+    reactor.inletstream = None
+    reactor.outletstream = None
+    assert reactor.getInletStreams().isEmpty()
+    assert reactor.getOutletStreams().isEmpty()
+    for inlet in (_feed(), _feed().clone("replacement")):
+        reactor.inletstream = inlet
+        reactor.outletstream = inlet.clone("reactor outlet")
+        assert list(reactor.getInletStreams()) == [inlet]
+        assert list(reactor.getOutletStreams()) == [reactor.outletstream]

@@ -227,7 +227,8 @@ print(f"Compressor power: {comp.getPower()/1e6:.2f} MW")
 For a single material inlet and outlet, assign the live NeqSim stream objects to
 `self.inlet` and `self.outlet` before adding the unit to the process. The
 `neqsim.process.unitop.unitop` base class also recognizes `self.inputstream`
-and `self.outputstream` as fallbacks. The process graph can then schedule the
+and `self.outputstream`, followed by `self.inletstream` and `self.outletstream`
+as fallbacks. The process graph can then schedule the
 Python unit between its feed and its downstream equipment on the first run.
 
 Keep the outlet object connected to downstream equipment and update its fluid
