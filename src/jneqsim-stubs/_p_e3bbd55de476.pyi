@@ -14,6 +14,8 @@ import jneqsim._p_70865b21eefe
 from jneqsim import _p_294391651b82 as viscosity
 import jneqsim._p_294391651b82
 import jneqsim.physicalproperties.system
+import jneqsim.thermo.phase
+import jneqsim.thermo.system
 import typing
 
 
@@ -36,13 +38,30 @@ class CommonPhysicalPropertyMethod(jneqsim.physicalproperties.methods.PhysicalPr
     @typing.overload
     def wait(self, long: int, int: int) -> None: ...
 
+class PFCTReferencePhase:
+    def equals(self, object: typing.Any) -> bool: ...
+    def getClass(self) -> typing.Type[typing.Any]: ...
+    def hashCode(self) -> int: ...
+    def notify(self) -> None: ...
+    def notifyAll(self) -> None: ...
+    @staticmethod
+    def select(physicalProperties: jneqsim.physicalproperties.system.PhysicalProperties, systemInterface: jneqsim.thermo.system.SystemInterface) -> jneqsim.thermo.phase.PhaseInterface: ...
+    def toString(self) -> java.lang.String: ...
+    @typing.overload
+    def wait(self) -> None: ...
+    @typing.overload
+    def wait(self, long: int) -> None: ...
+    @typing.overload
+    def wait(self, long: int, int: int) -> None: ...
+
 
 class __module_protocol__(Protocol):
     # A module protocol which reflects the result of ``jp.JPackage("jneqsim.physicalproperties.methods.commonphasephysicalproperties")``.
 
     CommonPhysicalPropertyMethod: typing.Type[CommonPhysicalPropertyMethod]
+    PFCTReferencePhase: typing.Type[PFCTReferencePhase]
     conductivity: jneqsim._p_ead2d79f8064.__module_protocol__
     diffusivity: jneqsim._p_70865b21eefe.__module_protocol__
     viscosity: jneqsim._p_294391651b82.__module_protocol__
 
-__all__ = ['CommonPhysicalPropertyMethod', '__module_protocol__', 'conductivity', 'diffusivity', 'viscosity']
+__all__ = ['CommonPhysicalPropertyMethod', 'PFCTReferencePhase', '__module_protocol__', 'conductivity', 'diffusivity', 'viscosity']
