@@ -52,6 +52,14 @@ dev = [
 
 [tool.uv]
 default-groups = "all"
+# Security fixes for these transitive dependencies need Python 3.11+.
+# Lock patched versions there while Python 3.10 keeps the latest compatible ones.
+constraint-dependencies = [
+  "filelock>=4.3.0; python_full_version >= '3.11'",
+  "pillow>=13.0.0; python_full_version >= '3.11'",
+  "soupsieve>=4.0; python_full_version >= '3.11.5'",
+  "tornado>=6.6.1; python_full_version >= '3.11'",
+]
 
 [tool.uv.build-backend]
 # Include the runtime package and the Java engine type stubs in wheels.
