@@ -95,15 +95,60 @@ def generate(out_path: Path, packages: List[str]) -> int:
         "classes": classes,
     }
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(manifest, indent=1, sort_keys=True)
-    if out_path.suffix == ".gz":
-        with gzip.open(out_path, "wt", encoding="utf-8") as handle:
-            handle.write(payload)
-    else:
-        with open(out_path, "w", encoding="utf-8") as handle:
-            handle.write(payload)
+    write_manifest(manifest, out_path)
     return len(classes)
+
+
+def _read_manifest(path: Path) -> Dict | None:
+    """Read an existing manifest, or return None if it is missing or unreadable.
+
+    Args:
+        path: Manifest path (``.gz`` or plain JSON).
+
+    Returns:
+        The parsed manifest, or None.
+    """
+    try:
+        if path.suffix == ".gz":
+            with gzip.open(path, "rt", encoding="utf-8") as handle:
+                return json.load(handle)
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError, EOFError):
+        return None
+
+
+def _without_timestamp(manifest: Dict) -> Dict:
+    """Return the manifest without its ``generated`` timestamp."""
+    return {key: value for key, value in manifest.items() if key != "generated"}
+
+
+def write_manifest(manifest: Dict, out_path: Path) -> None:
+    """Write the manifest so unchanged API content produces identical bytes.
+
+    The ``generated`` timestamp of an existing manifest is kept when nothing
+    else changed, and gzip output uses a fixed header (no file name or
+    modification time). Regenerating against the same JAR then leaves the file
+    untouched, so CI does not commit timestamp-only changes that conflict
+    between branches.
+
+    Args:
+        manifest: Manifest content, including a ``generated`` timestamp.
+        out_path: Destination path (``.gz`` to gzip).
+    """
+    previous = _read_manifest(out_path) if out_path.exists() else None
+    if previous is not None and "generated" in previous:
+        if _without_timestamp(previous) == _without_timestamp(manifest):
+            manifest = dict(manifest, generated=previous["generated"])
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(manifest, indent=1, sort_keys=True).encode("utf-8")
+    if out_path.suffix == ".gz":
+        with open(out_path, "wb") as raw:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as handle:
+                handle.write(payload)
+    else:
+        out_path.write_bytes(payload)
 
 
 def main(argv: List[str] | None = None) -> int:
