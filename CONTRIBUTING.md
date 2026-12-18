@@ -31,7 +31,7 @@ Type stubs (`*.pyi`) must not be formatted with Black; the `force-exclude`
 setting in `pyproject.toml` excludes them even when passed explicitly.
 The exclusion comes from this configuration, not from `uv run` itself.
 
-CI requires the Python 3.10-3.14 test matrix to pass; only the mypy check remains
+CI requires the Python 3.11-3.14 test matrix to pass; only the mypy check remains
 advisory. Workflows use setup-uv's default uv version and install development
 dependencies from `uv.lock`.
 The Windows wheel job builds and installs the distribution into a separate

@@ -65,7 +65,7 @@ conda install -c conda-forge neqsim
 </tr>
 </table>
 
-> **Prerequisites:** Python 3.10+ and Java 17+ (NeqSim 3.15+ requires Java 17 or higher; earlier NeqSim releases required Java 11+). The conda package automatically installs OpenJDK — no separate Java setup needed. For pip, install Java from [Adoptium](https://adoptium.net/).
+> **Prerequisites:** Python 3.11+ and Java 17+ (NeqSim 3.15+ requires Java 17 or higher; earlier NeqSim releases required Java 11+). The conda package automatically installs OpenJDK — no separate Java setup needed. For pip, install Java from [Adoptium](https://adoptium.net/).
 
 #### Windows paths and Java type stubs
 
