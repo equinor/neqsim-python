@@ -94,8 +94,12 @@ jobs:
           problem-matcher: true
 
       - name: Regenerate Java API metadata
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           uv sync --locked --group dev
+          git clone --depth 1 --branch "v${VERSION}" https://github.com/equinor/neqsim.git build/engine
+          uv run python scripts/generate_equipment_api.py build/engine
           uv run python scripts/generate_stubs.py
           # Discovery prefers the packaged manifest. Remove the previous release's
           # snapshot so generation scans the newly downloaded JAR instead.
@@ -113,6 +117,7 @@ jobs:
             src/jneqsim-stubs \
             src/jpype-stubs \
             src/neqsim/data/neqsim_api.json.gz \
+            src/neqsim/data/equipment_api.json.gz \
             src/neqsim/thermo/component_names.py \
             src/neqsim/thermo/component_names.pyi; then
             echo "Bundled engine and generated API metadata are already current."
@@ -126,6 +131,7 @@ jobs:
             src/jneqsim-stubs \
             src/jpype-stubs \
             src/neqsim/data/neqsim_api.json.gz \
+            src/neqsim/data/equipment_api.json.gz \
             src/neqsim/thermo/component_names.py \
             src/neqsim/thermo/component_names.pyi
           git commit -m "release: bundle NeqSim Java ${VERSION} and refresh API metadata"
