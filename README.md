@@ -263,6 +263,31 @@ stubs (already packaged as `jneqsim-stubs`, regenerate with
 API manifest (`python scripts/generate_api_manifest.py`) lets `discovery` list,
 search, and describe classes instantly and JVM-free.
 
+Use `equipment_api.method_docs` to look up a method without reflection. It returns
+one dictionary per public overload, including inherited NeqSim methods:
+
+```python
+from neqsim import equipment_api
+
+rate, = equipment_api.method_docs("GasTurbinePerformanceMap", "getHeatRate")
+print([(p["name"], p["unit"]) for p in rate["parameters"]])
+# [('isoHeatRateKJPerKWh', 'kJ/kWh'), ('loadFraction', '1'), ('ambientTemperatureK', 'K')]
+print(rate["returns"]["unit"])  # kJ/kWh
+```
+
+The first argument is ISO heat rate, **not rated power**. `1` is dimensionless.
+Units are extracted from Javadoc; `None` means unknown, variable or not applicable.
+Read the descriptions for conditions and limits. The index describes the bundled
+engine, not a custom classpath, and does not enforce ranges or change JPype `help()`.
+
+For direct access without importing Python or starting Java, open the wheel's
+`neqsim/data/equipment_api.json.gz` as gzip JSON. `classes` maps qualified
+names under `neqsim.process.equipment.{compressor,powergeneration,util}` to
+zero-based indices into `methods`. Each method has a `declaring_class`, `name`,
+`summary`, ordered `parameters` and `returns`. To regenerate with a JDK and
+JPype, run `python scripts/generate_equipment_api.py PATH_TO_NEQSIM_CLONE`;
+the generator reads the `v<project.version>` Git tag, not the working tree.
+
 ### Typed, validated flowsheets (optional)
 
 With `pip install "neqsim[schema]"` you can build flowsheets from typed

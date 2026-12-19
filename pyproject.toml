@@ -64,6 +64,7 @@ source-include = [
     "src/neqsim/**/*.pyi",
     "src/neqsim/py.typed",
     "src/neqsim/data/neqsim_api.json.gz",
+    "src/neqsim/data/equipment_api.json.gz",
 ]
 
 [build-system]
