@@ -62,9 +62,12 @@ jobs:
       - name: Generate offline API manifest
         run: |
           uv run python scripts/generate_api_manifest.py
+          version="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          git clone --depth 1 --branch "v${version}" https://github.com/equinor/neqsim.git build/engine
+          uv run python scripts/generate_equipment_api.py build/engine
 
       - name: Commit updated stubs and manifest
         uses: stefanzweifel/git-auto-commit-action@v7
         with:
           commit_message: "chore: regenerate Java stubs and API manifest"
-          file_pattern: "src/jneqsim-stubs/**/*.pyi src/neqsim/data/neqsim_api.json.gz"
+          file_pattern: "src/jneqsim-stubs/**/*.pyi src/neqsim/data/neqsim_api.json.gz src/neqsim/data/equipment_api.json.gz"
