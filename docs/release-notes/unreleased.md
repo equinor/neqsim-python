@@ -22,3 +22,25 @@ See [the process regression examples](../../tests/process/test_unitop.py).
 This integrates the work reviewed in
 [EvenSol/neqsim-python#5](https://github.com/EvenSol/neqsim-python/pull/5), which
 addresses [NeqSim-Colab#312](https://github.com/EvenSol/NeqSim-Colab/issues/312).
+
+## Hydrate structure selection
+
+`hydt(fluid)` and `hydt(fluid, type=None)` now call Java's automatic hydrate
+onset calculation. For the structure-I and structure-II cases covered by the
+regressions, it selects the higher onset temperature. This avoids underestimating
+the equilibrium boundary when structure II controls.
+
+The return value is still kelvin, the fluid temperature is still updated, and
+hydrate checking is still enabled automatically. Explicit calls `hydt(fluid, 1)`
+and `hydt(fluid, type=2)` still select the corresponding Java overload. Code that
+requires the previous structure-I default should pass `type=1` explicitly.
+
+The [hydrate example](../../examples/hydrateEquilibrium.py) compares automatic,
+structure-I and structure-II calculations on fresh clones. Numerical tests use
+the bundled engine, require converged diagnostics with bounded fugacity and
+material-balance residuals, and compare the wrapper with the direct Java API.
+They check wrapper consistency; they do not validate thermodynamic predictions
+against measured data or predict hydrate formation kinetics.
+
+This integrates [EvenSol/neqsim-python#6](https://github.com/EvenSol/neqsim-python/pull/6),
+which addresses [NeqSim-Colab#429](https://github.com/EvenSol/NeqSim-Colab/issues/429).
