@@ -222,6 +222,23 @@ print(f"Compressor power: {comp.getPower()/1e6:.2f} MW")
 
 </details>
 
+### Connecting a Python unit operation
+
+For a single material inlet and outlet, assign the live NeqSim stream objects to
+`self.inlet` and `self.outlet` before adding the unit to the process. The
+`neqsim.process.unitop.unitop` base class also recognizes `self.inputstream`
+and `self.outputstream`, followed by `self.inletstream` and `self.outletstream`
+as fallbacks. The process graph can then schedule the
+Python unit between its feed and its downstream equipment on the first run.
+
+Keep the outlet object connected to downstream equipment and update its fluid
+in `run`. For multiple ports or other attribute names, override
+`getInletStreams()` and `getOutletStreams()` with `@JOverride` and return
+Java lists containing the actual connected streams. See the
+[process graph tests](tests/process/test_unitop.py), including shared feeds and
+a Python splitter and mixer with multiple ports. Independent branches need not
+have a fixed order; every upstream dependency must precede its consumer.
+
 ### Choosing an Approach
 
 | Use Case | Recommended Approach |
