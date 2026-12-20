@@ -65,7 +65,7 @@ conda install -c conda-forge neqsim
 </tr>
 </table>
 
-> **Prerequisites:** Python 3.10+ and Java 17+ (NeqSim 3.15+ requires Java 17 or higher; earlier NeqSim releases required Java 11+). The conda package automatically installs OpenJDK — no separate Java setup needed. For pip, install Java from [Adoptium](https://adoptium.net/).
+> **Prerequisites:** Python 3.11+ and Java 17+ (NeqSim 3.15+ requires Java 17 or higher; earlier NeqSim releases required Java 11+). The conda package automatically installs OpenJDK — no separate Java setup needed. For pip, install Java from [Adoptium](https://adoptium.net/).
 
 #### Windows paths and Java type stubs
 
@@ -235,7 +235,40 @@ Keep the outlet object connected to downstream equipment and update its fluid
 in `run`. For multiple ports or other attribute names, override
 `getInletStreams()` and `getOutletStreams()` with `@JOverride` and return
 Java lists containing the actual connected streams. See the
-[process graph tests](tests/process/test_unitop.py).
+[process graph tests](tests/process/test_unitop.py), including shared feeds and
+a Python splitter and mixer with multiple ports. Independent branches need not
+have a fixed order; every upstream dependency must precede its consumer.
+
+### Selecting the hydrate equilibrium boundary
+
+`neqsim.thermo.hydt(fluid)` uses the Java engine's automatic hydrate structure
+selection and returns the controlling onset temperature in **kelvin**. The call
+updates the supplied fluid and enables hydrate checking. Use fresh clones when
+comparing calculations at the same inlet state:
+
+```python
+from neqsim.thermo import fluid, hydt
+
+wet_gas = fluid("cpa")
+wet_gas.addComponent("methane", 95.0)
+wet_gas.addComponent("propane", 5.0)
+wet_gas.addComponent("water", 10.0)
+wet_gas.setMixingRule(10)
+wet_gas.setPressure(50.0, "bara")
+wet_gas.setTemperature(280.0, "K")
+
+automatic_kelvin = hydt(wet_gas.clone())
+structure_i_kelvin = hydt(wet_gas.clone(), type=1)
+structure_ii_kelvin = hydt(wet_gas.clone(), type=2)
+```
+
+The explicit positional and keyword selectors remain supported. Earlier Python
+versions defaulted to structure I; use `type=1` to preserve that behavior. For
+propane-containing natural gas, structure II can give a materially higher onset.
+See the executable [hydrate example](examples/hydrateEquilibrium.py) and
+[unreleased compatibility notes](docs/release-notes/unreleased.md). These are
+equilibrium calculations, not predictions of formation time or measured-model
+validation.
 
 ### Choosing an Approach
 
@@ -277,6 +310,31 @@ stubs (already packaged as `jneqsim-stubs`, regenerate with
 `python scripts/generate_stubs.py`) and point your editor at `src`. An offline
 API manifest (`python scripts/generate_api_manifest.py`) lets `discovery` list,
 search, and describe classes instantly and JVM-free.
+
+Use `equipment_api.method_docs` to look up a method without reflection. It returns
+one dictionary per public overload, including inherited NeqSim methods:
+
+```python
+from neqsim import equipment_api
+
+rate, = equipment_api.method_docs("GasTurbinePerformanceMap", "getHeatRate")
+print([(p["name"], p["unit"]) for p in rate["parameters"]])
+# [('isoHeatRateKJPerKWh', 'kJ/kWh'), ('loadFraction', '1'), ('ambientTemperatureK', 'K')]
+print(rate["returns"]["unit"])  # kJ/kWh
+```
+
+The first argument is ISO heat rate, **not rated power**. `1` is dimensionless.
+Units are extracted from Javadoc; `None` means unknown, variable or not applicable.
+Read the descriptions for conditions and limits. The index describes the bundled
+engine, not a custom classpath, and does not enforce ranges or change JPype `help()`.
+
+For direct access without importing Python or starting Java, open the wheel's
+`neqsim/data/equipment_api.json.gz` as gzip JSON. `classes` maps qualified
+names under `neqsim.process.equipment.{compressor,powergeneration,util}` to
+zero-based indices into `methods`. Each method has a `declaring_class`, `name`,
+`summary`, ordered `parameters` and `returns`. To regenerate with a JDK and
+JPype, run `python scripts/generate_equipment_api.py PATH_TO_NEQSIM_CLONE`;
+the generator reads the `v<project.version>` Git tag, not the working tree.
 
 ### Typed, validated flowsheets (optional)
 

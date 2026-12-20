@@ -1,15 +1,14 @@
 [project]
 name = "neqsim"
-version = "3.31.0"
+version = "3.32.0"
 description = "NeqSim is a tool for thermodynamic and process calculations"
 authors = [{ name = "Even Solbraa", email = "esolbraa@gmail.com" }]
-requires-python = ">=3.10,<4"
+requires-python = ">=3.11,<4"
 readme = "README.md"
 license = "Apache-2.0"
 classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -40,8 +39,8 @@ dev = [
     # Pin black to a single stable-style major (26.x). Black's stable
     # formatting style changes with each yearly major (25 -> 26 -> 27), so a
     # wider range let CI silently pick up a new style and reformat files that
-    # were formatted locally. black 26+ requires Python >=3.10 (see
-    # requires-python). Keep this in sync with the black rev in
+    # were formatted locally. black 26+ requires Python >=3.10, which
+    # requires-python satisfies. Keep this in sync with the black rev in
     # .pre-commit-config.yaml.
     "black>=26.0,<27.0",
     "pytest>=8.0.0,<10",
@@ -65,6 +64,7 @@ source-include = [
     "src/neqsim/**/*.pyi",
     "src/neqsim/py.typed",
     "src/neqsim/data/neqsim_api.json.gz",
+    "src/neqsim/data/equipment_api.json.gz",
 ]
 
 [build-system]
@@ -81,7 +81,7 @@ force-exclude = '\.pyi$'
 # listed, so the top of this list is capped at py313 to match the Python version
 # used by the CI formatting job (avoids a spurious "cannot parse" warning).
 # Running on Python 3.14 still parses py313-formatted code fine.
-target-version = ["py310", "py311", "py312", "py313"]
+target-version = ["py311", "py312", "py313"]
 
 [tool.mypy]
 mypy_path = "src"

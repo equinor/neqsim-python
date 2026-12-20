@@ -1,7 +1,8 @@
 from neqsim.process.unitop import unitop
 from neqsim.thermo import fluid
 from neqsim import jneqsim
-from jpype import JOverride
+from jpype import JClass, JOverride
+import pytest
 
 
 class ExampleCompressor(unitop):
@@ -56,11 +57,11 @@ def test_addPythonUnitOp():
 class PythonStage(unitop):
     """One inlet and outlet, with no custom graph methods."""
 
-    def __init__(self, inlet):
+    def __init__(self, inlet, name="Python stage"):
         super().__init__()
-        self.setName("Python stage")
+        self.setName(name)
         self.inlet = inlet
-        self.outlet = inlet.clone("Stage outlet")
+        self.outlet = inlet.clone(f"{name} outlet")
 
     @JOverride
     def run(self, cid=None):
@@ -150,3 +151,116 @@ def test_recompression_reactor_stream_ports():
         reactor.outletstream = inlet.clone("reactor outlet")
         assert list(reactor.getInletStreams()) == [inlet]
         assert list(reactor.getOutletStreams()) == [reactor.outletstream]
+
+
+def _java_stream_list(*streams):
+    result = JClass("java.util.ArrayList")()
+    for stream in streams:
+        result.add(stream)
+    return result
+
+
+class PythonSplitter(unitop):
+    """Expose both persistent outlet objects from a wrapped Java splitter."""
+
+    def __init__(self, inlet):
+        super().__init__()
+        self.setName("Python splitter")
+        self.inlet = inlet
+        self.splitter = jneqsim.process.equipment.splitter.Splitter("split", inlet)
+        self.splitter.setSplitFactors([0.4, 0.6])
+        self.outlets = [self.splitter.getSplitStream(i) for i in range(2)]
+
+    @JOverride
+    def getOutletStreams(self):
+        return _java_stream_list(*self.outlets)
+
+    @JOverride
+    def run(self, cid=None):
+        self.splitter.run(cid)
+
+
+class PythonMixer(unitop):
+    """Expose both feeds while keeping the base class's single-outlet convention."""
+
+    def __init__(self, *inlets):
+        super().__init__()
+        self.setName("Python mixer")
+        self.inlets = inlets
+        self.mixer = jneqsim.process.equipment.mixer.Mixer("mix")
+        for inlet in inlets:
+            self.mixer.addStream(inlet)
+        self.outlet = self.mixer.getOutletStream()
+
+    @JOverride
+    def getInletStreams(self):
+        return _java_stream_list(*self.inlets)
+
+    @JOverride
+    def run(self, cid=None):
+        self.mixer.run(cid)
+
+
+def _branched_first_run(optimized, multiple_ports, reverse_insertion):
+    feed = _feed()
+    units = [feed]
+    edges = []
+    if multiple_ports:
+        splitter = PythonSplitter(feed)
+        units.append(splitter)
+        branch_feeds = splitter.outlets
+        upstream = splitter.getName()
+        edges.append((feed.getName(), upstream))
+    else:
+        # Two independent calculations consume the same stream. This is not a split.
+        branch_feeds = [feed, feed]
+        upstream = feed.getName()
+    stages = [
+        PythonStage(inlet, f"Stage {index}") for index, inlet in enumerate(branch_feeds)
+    ]
+    units.extend(stages)
+    edges.extend((upstream, stage.getName()) for stage in stages)
+    if multiple_ports:
+        mixer = PythonMixer(*(stage.outlet for stage in stages))
+        units.append(mixer)
+        products = [(mixer.getName(), mixer.outlet)]
+        edges.extend((stage.getName(), mixer.getName()) for stage in stages)
+    else:
+        products = [(stage.getName(), stage.outlet) for stage in stages]
+    coolers = []
+    for index, (source_name, product) in enumerate(products):
+        cooler = jneqsim.process.equipment.heatexchanger.Cooler(
+            f"Cooler {index}", product
+        )
+        cooler.setOutTemperature(30.0, "C")
+        units.append(cooler)
+        coolers.append(cooler)
+        edges.append((source_name, cooler.getName()))
+    process = jneqsim.process.processmodel.ProcessSystem()
+    process.setUseOptimizedExecution(optimized)
+    for equipment in reversed(units) if reverse_insertion else units:
+        process.add(equipment)
+    process.run()
+    if optimized:
+        position = {
+            unit.getName(): index
+            for index, unit in enumerate(process.getTopologicalOrder())
+        }
+        # Only dependency order is specified; siblings may run in either order.
+        assert set(position) == {unit.getName() for unit in units}
+        for source, destination in edges:
+            assert position[source] < position[destination]
+    for cooler in coolers:
+        assert cooler.getDuty() < 0.0
+        assert cooler.getOutletStream().getFlowRate("kg/sec") == pytest.approx(
+            feed.getFlowRate("kg/sec"), rel=1e-9
+        )
+    return [cooler.getDuty() for cooler in coolers]
+
+
+@pytest.mark.parametrize("multiple_ports", [False, True], ids=["shared", "split-mix"])
+@pytest.mark.parametrize("reverse_insertion", [False, True], ids=["forward", "reverse"])
+def test_branched_first_run_matches_sequential(multiple_ports, reverse_insertion):
+    expected = _branched_first_run(False, multiple_ports, False)
+    actual = _branched_first_run(True, multiple_ports, reverse_insertion)
+    assert actual == pytest.approx(expected, rel=1e-6)

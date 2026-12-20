@@ -1753,10 +1753,14 @@ def hydt(testSystem, type=None):
     Parameters:
     testSystem (ThermodynamicSystem): The thermodynamic system to be tested for hydrate formation.
     type (int, optional): Omit to find the controlling (highest) onset temperature.
-    Pass 1 for structure I only or 2 for structure II only.
+    None uses the Java engine's automatic structure selection. Pass 1 for
+    structure I only (the previous default) or 2 for structure II only.
 
     Returns:
     float: Hydrate onset temperature in kelvin. The calculation updates testSystem.
+
+    This is an equilibrium boundary at the supplied pressure and composition;
+    it does not predict the time required for hydrate formation.
     """
     if not testSystem.getHydrateCheck():
         testSystem.setHydrateCheck(True)

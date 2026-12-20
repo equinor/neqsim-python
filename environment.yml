@@ -7,7 +7,7 @@ channels:
   - conda-forge
   - defaults
 dependencies:
-  - python>=3.10
+  - python>=3.11
   - openjdk>=17
   - jpype1>=1.8.1,<2.0.0
   - numpy>1.25.2
@@ -19,4 +19,4 @@ dependencies:
   # Install neqsim from PyPI until conda-forge package is available
   - pip
   - pip:
-    - neqsim==3.31.0
+    - neqsim==3.32.0
