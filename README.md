@@ -222,6 +222,54 @@ print(f"Compressor power: {comp.getPower()/1e6:.2f} MW")
 
 </details>
 
+### Connecting a Python unit operation
+
+For a single material inlet and outlet, assign the live NeqSim stream objects to
+`self.inlet` and `self.outlet` before adding the unit to the process. The
+`neqsim.process.unitop.unitop` base class also recognizes `self.inputstream`
+and `self.outputstream`, followed by `self.inletstream` and `self.outletstream`
+as fallbacks. The process graph can then schedule the
+Python unit between its feed and its downstream equipment on the first run.
+
+Keep the outlet object connected to downstream equipment and update its fluid
+in `run`. For multiple ports or other attribute names, override
+`getInletStreams()` and `getOutletStreams()` with `@JOverride` and return
+Java lists containing the actual connected streams. See the
+[process graph tests](tests/process/test_unitop.py), including shared feeds and
+a Python splitter and mixer with multiple ports. Independent branches need not
+have a fixed order; every upstream dependency must precede its consumer.
+
+### Selecting the hydrate equilibrium boundary
+
+`neqsim.thermo.hydt(fluid)` uses the Java engine's automatic hydrate structure
+selection and returns the controlling onset temperature in **kelvin**. The call
+updates the supplied fluid and enables hydrate checking. Use fresh clones when
+comparing calculations at the same inlet state:
+
+```python
+from neqsim.thermo import fluid, hydt
+
+wet_gas = fluid("cpa")
+wet_gas.addComponent("methane", 95.0)
+wet_gas.addComponent("propane", 5.0)
+wet_gas.addComponent("water", 10.0)
+wet_gas.setMixingRule(10)
+wet_gas.setPressure(50.0, "bara")
+wet_gas.setTemperature(280.0, "K")
+
+automatic_kelvin = hydt(wet_gas.clone())
+structure_i_kelvin = hydt(wet_gas.clone(), type=1)
+structure_ii_kelvin = hydt(wet_gas.clone(), type=2)
+```
+
+The explicit positional and keyword selectors remain supported. Earlier Python
+versions defaulted to structure I; use `type=1` to preserve that behavior. For
+propane-containing natural gas, structure II can give a materially higher onset.
+See the executable [hydrate example](examples/hydrateEquilibrium.py) and
+[unreleased compatibility notes](docs/release-notes/unreleased.md). These are
+equilibrium calculations, not predictions of formation time or measured-model
+validation.
+
 ### Choosing an Approach
 
 | Use Case | Recommended Approach |
