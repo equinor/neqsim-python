@@ -176,8 +176,8 @@ Functions:
     addfluids(fluid1, fluid2):
         Add two fluid objects together.
 
-    hydt(testSystem, type=1):
-        Calculate the hydrate formation temperature of a test system object.
+    hydt(testSystem, type=None):
+        Calculate hydrate onset over the supported structures, or select a structure.
 
     calcIonComposition(fluid1):
         Calculate the ion composition of a fluid object.
@@ -1746,21 +1746,29 @@ def addfluids(fluid1, fluid2):
     return jneqsim.thermo.system.SystemInterface.addFluids(fluid1, fluid2)
 
 
-def hydt(testSystem, type=1):
+def hydt(testSystem, type=None):
     """
     Calculate the hydrate equilibrium temperature for a given thermodynamic system.
 
     Parameters:
     testSystem (ThermodynamicSystem): The thermodynamic system to be tested for hydrate formation.
-    type (int, optional): The type of hydrate formation calculation to perform. Defaults to 1.
+    type (int, optional): Omit to find the controlling (highest) onset temperature.
+    None uses the Java engine's automatic structure selection. Pass 1 for
+    structure I only (the previous default) or 2 for structure II only.
 
     Returns:
-    float: The temperature at which hydrate formation occurs.
+    float: Hydrate onset temperature in kelvin. The calculation updates testSystem.
+
+    This is an equilibrium boundary at the supplied pressure and composition;
+    it does not predict the time required for hydrate formation.
     """
     if not testSystem.getHydrateCheck():
         testSystem.setHydrateCheck(True)
     testFlash = thermodynamicoperations(testSystem)
-    testFlash.hydrateFormationTemperature(type)
+    if type is None:
+        testFlash.hydrateFormationTemperature()
+    else:
+        testFlash.hydrateFormationTemperature(type)
     return testSystem.getTemperature()
 
 
