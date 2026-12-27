@@ -35,6 +35,16 @@ fluid1.setMixingRule(10)
 
 fluid1.setPressure(pressure, "bara")
 
-hydt(fluid1)
+# Each call updates its fluid, so compare structures on fresh clones.
+automatic_temperature = hydt(fluid1.clone())
+structure_i_temperature = hydt(fluid1.clone(), type=1)
+structure_ii_temperature = hydt(fluid1.clone(), type=2)
 
-print("Hydrate equilibrium temperature ", fluid1.getTemperature() - 273.15, " C")
+print(f"Pressure: {pressure:.1f} bara")
+print(f"Automatic hydrate onset: {automatic_temperature - 273.15:.2f} C")
+print(f"Structure I onset: {structure_i_temperature - 273.15:.2f} C")
+print(f"Structure II onset: {structure_ii_temperature - 273.15:.2f} C")
+assert (
+    abs(automatic_temperature - max(structure_i_temperature, structure_ii_temperature))
+    < 1e-3
+)
